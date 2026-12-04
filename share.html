@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>동료 공유 안내 · 정비안전팀 현장점검 관리시스템</title>
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <style>
+    body.share { display: block; min-height: 100vh; background: var(--bg); background-image: var(--bg-grad); color: var(--text); }
+    .sh-wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    .sh-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+    .sh-logo { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--primary-grad); color: #fff; flex: none; box-shadow: 0 12px 28px -12px rgba(59, 91, 219, .8); }
+    .sh-hero h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+    .sh-hero p { margin: 4px 0 0; color: var(--muted); }
+    .sh-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+    .sh-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .sh-status.on { background: var(--good-bg); color: var(--good); }
+    .sh-status.off { background: var(--poor-bg); color: var(--poor); }
+    .sh-addrs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .sh-addr { text-align: center; margin: 0; }
+    .sh-addr .label { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+    .sh-addr .url { display: block; margin: 8px 0 14px; font-size: clamp(20px, 4.6vw, 26px); font-weight: 800; color: var(--primary-text); word-break: break-all; text-decoration: none; }
+    .sh-qr { width: 188px; height: 188px; margin: 0 auto 14px; padding: 10px; background: #fff; border-radius: 16px; border: 1px solid var(--line); }
+    .sh-qr img, .sh-qr svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+    .sh-addr .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .sh-steps { margin: 0; padding-left: 22px; line-height: 1.8; }
+    .sh-steps li { margin-bottom: 6px; }
+    .sh-steps code, .sh-note code { background: var(--surface-3, #eef0f5); padding: 2px 7px; border-radius: 6px; font-size: .95em; }
+    .sh-note { font-size: 14.5px; color: var(--text-2, var(--muted)); line-height: 1.75; margin: 0; padding-left: 20px; }
+    .sh-counts { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 4px; color: var(--muted); }
+    .sh-counts b { color: var(--text); font-size: 18px; margin-left: 4px; }
+    .sh-top-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    [hidden] { display: none !important; }
+    @media print {
+      body.share { background: #fff; color: #000; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .sh-addr .url { color: #000; }
+    }
+  </style>
+</head>
+<body class="share">
+  <div class="sh-wrap">
+    <header class="sh-hero">
+      <span class="sh-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg>
+      </span>
+      <div>
+        <h1>동료와 함께 사용하기</h1>
+        <p>정비안전팀 현장점검 관리시스템 · 사내망 공유 안내</p>
+      </div>
+    </header>
+
+    <!-- 서버 실행 중 -->
+    <section id="on" hidden>
+      <span class="sh-status on">공유 서버 실행 중</span>
+      <div class="sh-top-actions no-print">
+        <a class="btn primary big" href="index.html">앱 시작하기</a>
+        <button class="btn big" type="button" onclick="window.print()">안내문 인쇄</button>
+      </div>
+
+      <div class="sh-addrs" id="addrs"></div>
+
+      <div class="card">
+        <div class="card-head"><h3>동료에게 이렇게 안내하세요</h3></div>
+        <ol class="sh-steps">
+          <li>같은 사내망(사내 유선망·사내 Wi-Fi)에 연결된 PC나 스마트폰에서 브라우저(Chrome·Edge·삼성 인터넷)를 엽니다.</li>
+          <li>위 <b>접속 주소</b>를 주소창에 입력하거나, 스마트폰 카메라로 <b>QR코드</b>를 찍습니다.</li>
+          <li>상단에 <b>「공유 서버 연결됨」</b>이 보이면 등록·수정한 내용이 모두에게 바로 공유됩니다.</li>
+          <li>자주 쓰려면 브라우저 즐겨찾기나 스마트폰 <b>홈 화면에 추가</b>해 두세요.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>현재 공유 데이터</h3></div>
+        <div class="sh-counts" id="counts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>동료가 접속하지 못할 때</h3></div>
+        <ul class="sh-note">
+          <li>서버 PC의 검은 서버 창이 열려 있는지 확인하세요. 창을 닫으면 서버가 종료됩니다.</li>
+          <li>처음 실행할 때 나온 Windows 방화벽 창에서 허용하지 않았다면: <b>Windows 보안 → 방화벽 및 네트워크 보호 → 방화벽에서 앱 허용</b>에서 <code>Node.js</code>의 <b>개인</b> 항목을 체크하세요. (회사 보안정책상 막혀 있으면 전산 담당자에게 문의)</li>
+          <li>동료 기기가 같은 사내망인지 확인하세요. LTE·5G 등 외부망에서는 접속되지 않습니다.</li>
+          <li>주소가 여러 개 보이면 동료 기기와 앞자리가 같은 주소(예: 같은 <code>192.168.0.</code>)를 사용하세요.</li>
+          <li>서버 PC가 절전 모드로 들어가지 않도록 전원 설정을 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 서버 미실행 -->
+    <section id="off" hidden>
+      <span class="sh-status off">공유 서버가 실행되고 있지 않습니다</span>
+      <div class="card">
+        <div class="card-head"><h3>공유 서버 시작하기 (서버 PC에서 한 번만)</h3></div>
+        <ol class="sh-steps">
+          <li>서버로 쓸 사내 PC 한 대를 정합니다. 사용하는 동안 켜 두는 PC가 좋습니다.</li>
+          <li><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>에서 <b>Node.js LTS</b>를 내려받아 설치합니다. (이미 설치되어 있으면 생략)</li>
+          <li>이 폴더의 <code>서버시작.bat</code>을 더블클릭합니다.</li>
+          <li>Windows 방화벽 창이 뜨면 <b>개인 네트워크</b>에 체크하고 <b>허용</b>을 누릅니다.</li>
+          <li>이 안내 페이지가 자동으로 열리고 동료 접속 주소와 QR코드가 표시됩니다.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>참고</h3></div>
+        <ul class="sh-note">
+          <li>공유 데이터는 서버 PC의 <code>data</code> 폴더에 저장됩니다. 이 폴더를 복사해 두면 백업이 됩니다.</li>
+          <li>혼자 쓰던 데이터를 공유하려면: 기존 화면 「데이터 백업」에서 백업 → 서버 주소로 접속 → 복원(병합).</li>
+        </ul>
+      </div>
+      <div class="sh-top-actions no-print">
+        <a class="btn big" href="index.html">혼자 사용하기 (이 PC 브라우저에 저장)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function qrSVG(text) {
+        if (typeof window.qrcode !== 'function') return '';
+        try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); }
+        catch (e) { return ''; }
+      }
+
+      async function copy(text, btn) {
+        try { await navigator.clipboard.writeText(text); }
+        catch (e) {
+          const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); } catch (e2) {} t.remove();
+        }
+        const old = btn.textContent; btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = old; }, 1500);
+      }
+
+      function show(info) {
+        const port = info.port || location.port || 80;
+        const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+        let urls = (info.ips || []).map(ip => ({ label: '동료 접속 주소', url: 'http://' + ip + ':' + port }));
+        if (!local && !urls.some(u => u.url === location.origin)) urls.unshift({ label: '현재 접속 주소', url: location.origin });
+        if (!urls.length) urls = [{ label: '접속 주소', url: location.origin }];
+        $('#addrs').innerHTML = urls.map((u, i) => {
+          const svg = qrSVG(u.url);
+          return '<div class="card sh-addr">' +
+            '<div class="label">' + esc(u.label) + (urls.length > 1 ? ' ' + (i + 1) : '') + '</div>' +
+            '<a class="url" href="' + esc(u.url) + '">' + esc(u.url.replace(/^http:\/\//, '')) + '</a>' +
+            (svg ? '<div class="sh-qr" aria-label="QR코드">' + svg + '</div>' : '') +
+            '<div class="btns no-print"><button type="button" class="btn sm" data-copy="' + esc(u.url) + '">주소 복사</button></div>' +
+            '</div>';
+        }).join('');
+        const c = info.counts || {};
+        $('#counts').innerHTML = '<span>점검결과<b>' + (c.inspections || 0) + '건</b></span><span>사진<b>' + (c.photos || 0) + '장</b></span><span>산업재해 기록<b>' + (c.accidents || 0) + '건</b></span>' +
+          (info.host ? '<span>서버 PC<b>' + esc(info.host) + '</b></span>' : '');
+        $('#on').hidden = false;
+      }
+
+      document.addEventListener('click', e => {
+        const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, b);
+      });
+
+      if (!/^https?:$/.test(location.protocol)) { $('#off').hidden = false; return; }
+      fetch('api/info', { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(show)
+        .catch(() => { $('#off').hidden = false; });
+    })();
+  </script>
+</body>
+</html>

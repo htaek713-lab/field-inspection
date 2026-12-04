@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="정비안전팀 현장점검 결과 등록 및 개선조치 관리">
+  <title>정비안전팀 현장점검 관리시스템</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a5f'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%23fbbf24' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#/dashboard">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="#fbbf24"/><path d="M8 12l3 3 5-6" stroke="#1e3a5f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h1>정비안전팀 현장점검 관리시스템</h1>
+    </a>
+    <span class="today" id="today"></span>
+  </header>
+
+  <div class="layout">
+    <nav class="side-nav" id="nav" aria-label="주 메뉴">
+      <a href="#/dashboard" data-route="dashboard"><svg viewBox="0 0 24 24"><path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"/></svg><span>메인 대시보드</span></a>
+      <a href="#/new" data-route="new"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg><span>현장점검 결과 등록</span></a>
+      <a href="#/list" data-route="list"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4zm13.5-1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><span>점검결과 목록 및 조회</span></a>
+      <a href="#/actions" data-route="actions"><svg viewBox="0 0 24 24"><path d="M21.7 18.6l-8.1-8.1a5.5 5.5 0 0 0-7.1-7.1l3.4 3.4-2.8 2.8-3.4-3.4a5.5 5.5 0 0 0 7.1 7.1l8.1 8.1z"/></svg><span>개선조치 이행관리</span><b class="nav-badge" id="badge-delay" hidden title="개선 지연 건수"></b></a>
+      <a href="#/stats" data-route="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg><span>통계 및 보고서</span></a>
+      <a href="#/backup" data-route="backup"><svg viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6c0-1.7 3.6-3 8-3zm0 2C8 5 6 6 6 6.2S8 7.5 12 7.5 18 6.4 18 6.2 16 5 12 5zM6 9v3c0 .3 2 1.5 6 1.5s6-1.2 6-1.5V9c-1.5.8-3.6 1.2-6 1.2S7.5 9.8 6 9zm0 6v3c0 .3 2 1.5 6 1.5s6-1.2 6-1.5v-3c-1.5.8-3.6 1.2-6 1.2S7.5 15.8 6 15z"/></svg><span>데이터 백업 및 복원</span></a>
+    </nav>
+    <main id="view" class="view" tabindex="-1"><div class="loading">불러오는 중…</div></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="print-area"></div>
+
+  <noscript><p style="padding:20px">이 시스템을 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+  <script src="js/db.js?v=2"></script>
+  <script src="js/charts.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
